@@ -1,0 +1,21 @@
+---
+- name: Run CIS Level 1 Benchmark Audit
+  hosts: all
+  become: true
+  vars:
+    audit_only: true
+    setup_audit: true
+    run_audit: true
+
+    audit_output_collection_method: "fetch"
+    audit_output_destination: "{{ playbook_dir }}/audit_reports/"
+
+    ubuntu24cis_level: 1
+
+    ubuntu24cis_skip_network_tests: true
+    ubuntu24cis_setup_firewall: false 
+    ubuntu24cis_rule_3_1_1: false             # Allow IP Forwarding (RKE Requirement)
+    ubuntu24cis_ssh_priv_sep_dir: "/run/sshd" # Prevent SSH directory wipeout
+
+  roles:
+    - role: "{{ playbook_dir }}"
